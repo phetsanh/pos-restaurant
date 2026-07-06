@@ -1,0 +1,22 @@
+name: CI
+
+on: [push, pull_request]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 18
+      - name: Install root deps
+        run: npm ci
+      - name: Install server deps
+        run: npm --prefix server ci
+      - name: Install client deps
+        run: npm --prefix client ci
+      - name: Run server tests
+        run: npm --prefix server test
+      - name: Run client tests
+        run: npm --prefix client test
